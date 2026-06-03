@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local community portal</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+
+        #welcomeBanner{
+            background-color: rgb(79, 92, 96);
+
+            padding: 20px;
+
+            text-align: center;
+        }
+
+    </style>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+    <nav>
+
+        <ul>
+
+            <li><a href="#home">Home</a></li>
+
+            <li><a href="#events">Events</a></li>
+
+            <li><a href="#contact">Contact</a></li>
+
+            <li>
+                <a href="help.html"
+                   target="_blank">
+                    Help
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <div id="welcomeBanner">
+
+        <h1 style="color:rgb(79, 131, 115);">
+
+            Local Community Event Portal
+
+        </h1>
+        <p class="highlight">
+            Welcome to the community events portal
+        </p>
+
+        <p>
+
+            <span style="color:red;
+                         font-weight:bold;">
+
+                Special Offer:
+                Register today and get free entry!
+
+            </span>
+
+        </p>
+
+    </div>
+<main>
+    
+        <section id="home"
+                 class="eventCard">
+
+            <h2>Welcome</h2>
+
+            <p>
+
+                Explore upcoming events
+                happening in your community.
+
+            </p>
+
+            <input type="text"
+                   id="searchInput"
+                   placeholder="Search events">
+
+           
+            <select id="categoryFilter"
+                    onchange="showFee()">
+
+                <option value="All">
+                    All
+                </option>
+
+                <option value="Music">
+                    Music
+                </option>
+
+                <option value="Workshop">
+                    Workshop
+                </option>
+
+                <option value="Sports">
+                    Sports
+                </option>
+
+            </select>
+
+            <p id="feeDisplay"></p>
+
+        </section>
+
+        <section id="events">
+
+            <h2>Community Events</h2>
+
+            <div id="eventContainer"></div>
+
+            <table>
+
+                <tr>
+
+                    <td>
+
+                        <img src="https://th.bing.com/th/id/OIP.NwuL7g4ESrvB8fKEbGVy9gHaE8?w=216&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+
+                             alt="Music Event"
+
+                             title="Music Event"
+
+                             class="event-image"
+
+                             ondblclick="enlargeImage(this)">
+
+                        <p>Music Festival</p>
+
+                    </td>
+
+
+
+                    <td>
+
+                        <img src="https://cdn.roadtrips.com/wp-content/uploads/2020/07/90055584_10156947845472621_6458710405987434496_o.jpg"
+
+                             alt="Sports Event"
+
+                             title="Sports Event"
+
+                             class="event-image"
+
+                             ondblclick="enlargeImage(this)">
+
+                        <p>Sports Event</p>
+
+                    </td>
+
+
+
+                    <td>
+
+                        <img src="https://th.bing.com/th/id/OIP.F3KD6iCPArZl5ctF8kptSgHaE8?w=205&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+
+                             alt="Workshop"
+
+                             title="Workshop"
+
+                             class="event-image"
+
+                             ondblclick="enlargeImage(this)">
+
+                        <p>Workshop</p>
+
+                    </td>
+
+                </tr>
+
+
+
+                <tr>
+
+                    <td>
+
+                        <img src="https://th.bing.com/th/id/OIP.YyN1oqNaFWy_zImXaXdDHQHaE8?w=241&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+
+                             alt="Dance Event"
+
+                             title="Dance Event"
+
+                             class="event-image"
+
+                             ondblclick="enlargeImage(this)">
+
+                        <p>Dance Event</p>
+
+                    </td>
+
+
+
+                    <td>
+
+                        <img src="https://th.bing.com/th/id/OIP.W21b_7TsuacUXWjAFVf5vwHaFF?w=212&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+
+                             alt="Food Festival"
+
+                             title="Food Festival"
+
+                             class="event-image"
+
+                             ondblclick="enlargeImage(this)">
+
+                        <p>Food Festival</p>
+
+                    </td>
+
+
+
+                    <td>
+
+                        <img src="https://th.bing.com/th/id/OIP.kkIlLcKywdP1JNANJKgd8wHaEJ?w=325&h=182&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+
+                             alt="Art Exhibition"
+
+                             title="Art Exhibition"
+
+                             class="event-image"
+
+                             ondblclick="enlargeImage(this)">
+
+                        <p>Art Exhibition</p>
+                    </td>
+                </tr>
+
+            </table>
+
+        </section>
+
+        <section class="eventCard">
+
+            <h2>Register for Event</h2>
+
+            <form id="registrationForm">
+                <label>Name:</label>
+
+                <input type="text"
+
+                       name="name"
+
+                       placeholder="Enter your name"
+
+                       required
+
+                       autofocus>
+
+                <label>Email:</label>
+
+                <input type="email"
+
+                       name="email"
+
+                       placeholder="Enter your email"
+
+                       required>
+
+                <label>Phone Number:</label>
+
+                <input type="text"
+
+                       id="phone"
+
+                       placeholder="Enter phone number"
+
+                       onblur="validatePhone()">
+
+                <label>Event Date:</label>
+
+                <input type="date"
+                       required>
+
+                <label>Select Event:</label>
+
+                <select name="event">
+
+                    <option>Music Night</option>
+
+                    <option>Workshop</option>
+
+                    <option>Sports Meet</option>
+
+                </select>
+
+                <label>Message:</label>
+
+                <textarea placeholder="Enter message"></textarea>
+
+                <label>Feedback:</label>
+
+                <textarea id="feedback"
+
+                          onkeyup="countCharacters()">
+
+                </textarea>
+
+                <p id="charCount">
+
+                    Characters: 0
+
+                </p>
+
+                <button type="submit"
+
+                        class="cta-button"
+
+                        id="registerBtn"
+
+                        onclick="showConfirmation()">
+
+                    Register
+
+                </button>
+
+                <button type="button"
+
+                        class="cta-button"
+
+                        onclick="clearPreferences()">
+
+                    Clear Preferences
+
+                </button>
+
+                <p id="formError"></p>
+
+                <output id="result"></output>
+
+            </form>
+
+        </section>
+
+        <section class="news-section">
+
+            <h2>Community Bulletin</h2>
+
+            <p>
+
+                The local community center
+                is organizing multiple activities
+                including music festivals,
+                workshops, sports tournaments,
+                food festivals, and art exhibitions.
+
+                Residents are encouraged
+                to participate and build stronger
+                community relationships.
+
+            </p>
+
+        </section>
+
+<section>
+
+<iframe
+width="1500px"
+height="800px"
+src="https://www.youtube.com/embed/i-tEIccrhY0"
+allowfullscreen>
+</iframe>
+
+<p id="videoText"></p>
+
+</section>
+
+        <section class="eventCard">
+
+            <h2>Find Nearby Events</h2>
+
+            <button class="cta-button"
+
+                    onclick="findLocation()">
+
+                Find Nearby Events
+
+            </button>
+
+            <p id="location"></p>
+
+        </section>
+        <section id="contact"
+                 class="eventCard">
+
+            <h2>Contact Us</h2>
+
+            <p>Email: communityportal@gmail.com</p>
+
+            <p>Phone: +91 9876543210</p>
+
+        </section>
+    </main>
+    <footer>
+        <p>
+            © 2026 Local Community Event Portal
+        </p>
+
+    </footer>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* 🔥 Custom Bootstrap Variables */
+$primary: #ff5722;      // changes blue to orange
+$border-radius: 20px;    // makes corners more round
+
+/* Import Bootstrap AFTER variables */
+@import "../node_modules/bootstrap/scss/bootstrap";
